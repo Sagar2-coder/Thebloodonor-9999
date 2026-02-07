@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import DonorsList from "@/pages/DonorsList";
 import Register from "@/pages/Register";
 import About from "@/pages/About";
+import AuthPage from "@/pages/AuthPage";
 
 function Router() {
   return (

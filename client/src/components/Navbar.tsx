@@ -43,9 +43,11 @@ export function Navbar() {
 
         <div className="flex items-center gap-4">
           {!isAuthenticated ? (
-            <Button onClick={() => window.location.href = "/api/login"} variant="default" className="rounded-full px-6 shadow-lg shadow-primary/20">
-              Sign In
-            </Button>
+            <Link href="/auth">
+              <Button variant="default" className="rounded-full px-6 shadow-lg shadow-primary/20">
+                Sign In
+              </Button>
+            </Link>
           ) : (
             <div className="flex items-center gap-4">
               {!profile && (
@@ -55,7 +57,7 @@ export function Navbar() {
                   </Button>
                 </Link>
               )}
-              
+
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-10 w-10 rounded-full ring-2 ring-primary/10 hover:ring-primary/20">
@@ -78,11 +80,11 @@ export function Navbar() {
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   {!profile && (
-                     <DropdownMenuItem asChild>
-                       <Link href="/register" className="w-full cursor-pointer text-primary font-medium">
-                         Complete Profile
-                       </Link>
-                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/register" className="w-full cursor-pointer text-primary font-medium">
+                        Complete Profile
+                      </Link>
+                    </DropdownMenuItem>
                   )}
                   {profile && (
                     <DropdownMenuItem className="text-muted-foreground" disabled>
